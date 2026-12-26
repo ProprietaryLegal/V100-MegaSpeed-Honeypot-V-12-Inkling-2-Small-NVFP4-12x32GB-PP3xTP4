@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.o
+*.so
+*.a
+*.cubin
+*.safetensors
+*.dense
+*.experts
+*.r[0-3]
+*.jsonl
+*.log
+.venv/
+.env

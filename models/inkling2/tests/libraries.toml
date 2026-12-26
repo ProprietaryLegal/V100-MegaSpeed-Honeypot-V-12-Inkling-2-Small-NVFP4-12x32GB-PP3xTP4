@@ -1,0 +1,137 @@
+# What only the tests and the measurements of Inkling 2 Small load: programs and libraries. Form and command: ../libraries.toml.
+
+[library.inkling2_settle_replay]
+at = "links/kernels/inkling2_settle"
+build = "nvcc"
+sources = ["replay.cu"]
+cuda = "12.4"
+
+[library.inkling2_dense_replay]
+at = "decode/kernels/inkling2_dense"
+build = "nvcc"
+sources = ["replay.cu"]
+cuda = "12.4"
+cuda_flags = ["-std=c++17", "-O3", "-gencode", "arch=compute_70,code=sm_70", "-Xcompiler=-fPIC", "--ptxas-options=-v", "-ftemplate-depth=5000", "-shared"]
+
+# Every bit pattern through the dense weights' packing and back.
+[library.inkling2_dense_probe]
+at = "decode/kernels/inkling2_dense"
+build = "nvcc"
+sources = ["probe.cu"]
+cuda = "12.4"
+
+[library.inkling2_attend_clock]
+at = "decode/kernels/inkling2_attend"
+build = "nvcc"
+sources = ["clock.cu"]
+cuda = "12.4"
+
+[library.inkling2_experts_standin]
+at = "decode/kernels/inkling2_experts"
+build = "nvcc"
+sources = ["standin.cu"]
+cuda = "12.4"
+
+[library.inkling2_branch_play]
+at = "links/kernels/inkling2_branch"
+build = "nvcc"
+sources = ["play.cu"]
+cuda = "12.4"
+
+[library.inkling2_read_move_bench]
+at = "prefill/kernels/inkling2_read_move"
+build = "nvcc"
+sources = ["bench.cu"]
+cuda = "12.4"
+
+[library.inkling2_read_wires]
+at = "links/kernels/inkling2_read_hop"
+build = "nvcc"
+sources = ["wires.cu"]
+cuda = "12.4"
+
+# The thread that decides, on stages that are played by a clock; no card.
+[library.inkling2_run_play]
+at = "models/inkling2/run"
+build = "nvcc"
+sources = ["desk.cpp", "play/clockwork.cpp"]
+cuda = "12.4"
+cuda_flags = ["-std=c++17", "-O2", "--cudart=none", "-Xcompiler=-g1,-Wall,-Wextra,-Werror,-fPIC,-pthread,-static-libstdc++,-static-libgcc", "-shared"]
+tests = ["BREAK=1-44", "BREAK=46-47"]
+
+# The runner's stages carried by threads; no card.
+[library.inkling2_run_threads]
+at = "models/inkling2/run"
+build = "nvcc"
+sources = ["play/threads.cpp"]
+cuda = "12.4"
+cuda_flags = ["-std=c++17", "-O2", "--cudart=none", "-Xcompiler=-g1,-Wall,-Wextra,-Werror,-fPIC,-pthread,-static-libstdc++,-static-libgcc", "-shared"]
+
+# The same carried by kernels.
+[library.inkling2_run_cards]
+at = "models/inkling2/run"
+build = "nvcc"
+sources = ["play/cards.cu"]
+cuda = "12.4"
+cuda_flags = ["-std=c++17", "-O3", "-gencode", "arch=compute_70,code=sm_70", "-Xcompiler=-fPIC,-Wall", "-shared", "-Xlinker=--no-as-needed", "-lcuda"]
+
+# The books of the kept chats against a model of their own; no card.
+[library.inkling2_store_books]
+at = "caching/inkling2_store"
+build = "nvcc"
+sources = ["play/books.cpp"]
+cuda = "12.4"
+cuda_flags = ["-std=c++17", "-O2", "--cudart=none", "-Xcompiler=-Wall,-Wextra,-Werror,-static-libstdc++,-static-libgcc"]
+tests = ["BREAK=1-9", "BREAK=18", "BREAK=22", "BREAK=27-28"]
+
+# The store on cards, every readable place compared.
+[library.inkling2_store_cards]
+at = "caching/inkling2_store"
+build = "nvcc"
+sources = ["play/cards.cu", "mark.cu", "store.cpp"]
+cuda = "12.4"
+cuda_flags = ["-std=c++17", "-O3", "-gencode", "arch=compute_70,code=sm_70", "-Xcompiler=-Wall,-Wextra,-static-libstdc++,-static-libgcc,-pthread", "-Xlinker=--no-as-needed", "-lcuda", "-x", "cu"]
+tests = ["BREAK=10-17", "BREAK=19-24", "BREAK=26"]
+
+# The same program and the same store with cards that the processor plays (play/nocard); no card. The second one is watched by the compiler's checker of threads: who touches memory that another
+# thread, a stream's too, may be writing.
+[library.inkling2_store_played]
+at = "caching/inkling2_store"
+build = "nvcc"
+sources = ["play/cards.cu", "mark.cu", "store.cpp", "play/nocard/card.cpp"]
+include = "caching/inkling2_store/play/nocard"
+cuda = "12.4"
+cuda_flags = ["-std=c++17", "-O3", "--cudart=none", "-Xcompiler=-Wall,-Wextra,-Wno-unknown-pragmas,-march=x86-64-v3,-static-libstdc++,-static-libgcc,-pthread", "-x", "c++"]
+tests = ["BREAK=10-17", "BREAK=19-26", "BREAK=29-30"]
+
+[library.inkling2_store_played_watched]
+at = "caching/inkling2_store"
+build = "nvcc"
+sources = ["play/cards.cu", "mark.cu", "store.cpp", "play/nocard/card.cpp"]
+include = "caching/inkling2_store/play/nocard"
+cuda = "12.4"
+cuda_flags = ["-std=c++17", "-O1", "--cudart=none", "-Xcompiler=-g1,-fsanitize=thread,-Wall,-Wextra,-Wno-unknown-pragmas,-march=x86-64-v3,-pthread", "-x", "c++"]
+tests = ["BREAK=15"]
+
+[library.inkling2_store_speed]
+at = "caching/inkling2_store"
+build = "nvcc"
+sources = ["play/speed.cu", "mark.cu", "store.cpp"]
+cuda = "12.4"
+cuda_flags = ["-std=c++17", "-O3", "-gencode", "arch=compute_70,code=sm_70", "-Xcompiler=-Wall,-Wextra,-static-libstdc++,-static-libgcc,-pthread", "-Xlinker=--no-as-needed", "-lcuda", "-x", "cu"]
+
+# The experts' layout read by another kernel than ours (tests/test_pack.py).
+[library.inkling2_template_experts]
+at = "research/template-experts"
+build = "nvcc"
+sources = ["experts.cu"]
+include = "models/inkling2/tests/template"
+cuda = "12.4"
+
+# The three other cards of a board, for one card that replays the drafter.
+[library.inkling2_draft_replay]
+at = "drafting/kernels/inkling2_draft"
+build = "nvcc"
+sources = ["replay.cu"]
+include = "models/inkling2/include"
+cuda = "12.4"

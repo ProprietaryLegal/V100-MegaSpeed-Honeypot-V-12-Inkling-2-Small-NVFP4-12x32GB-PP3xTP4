@@ -1,0 +1,148 @@
+# Every library of the Inkling 2 Small server, one table a library. Form: kernels/build.py, which can build from this table too; `tests`: models/inkling2/build.py.
+#
+#   CORES=16 python -m models.inkling2.build OUT          the folder the engine takes as --libs
+#   CORES=16 python -m models.inkling2.build --tests      the same and every spoiled one, where the tests look for them
+
+[library.inkling2_settle]
+at = "links/kernels/inkling2_settle"
+build = "nvcc"
+sources = ["settle.cu"]
+include = "models/inkling2/include"
+cuda = "12.4"
+tests = ["BREAK=1-13"]
+
+[library.inkling2_dense]
+at = "decode/kernels/inkling2_dense"
+build = "nvcc"
+sources = ["dense.cu", "prepare.cu", "open.cu"]
+include = "models/inkling2/include"
+cuda = "12.4"
+tests = ["BREAK=1-13"]
+
+[library.inkling2_attend]
+at = "decode/kernels/inkling2_attend"
+build = "nvcc"
+sources = ["attend.cu"]
+include = "models/inkling2/include"
+cuda = "12.4"
+tests = ["BREAK=1-10", "MISSING=3", "KV8=1", "KV8=1 BREAK=2", "KV8=1 BREAK=5", "KV8=1 BREAK=7-9", "KV8=1 BREAK=11-14"]
+
+[library.inkling2_experts]
+at = "decode/kernels/inkling2_experts"
+build = "nvcc"
+sources = ["experts.cu", "prepare.cu"]
+include = "models/inkling2/include"
+cuda = "12.4"
+tests = ["BREAK=1-10"]
+
+[library.inkling2_draft]
+at = "drafting/kernels/inkling2_draft"
+build = "nvcc"
+sources = ["verdict.cu", "layers.cu", "steps.cu"]
+include = "models/inkling2/include"
+cuda = "12.4"
+tests = ["SLOW=1", "BREAK=1-11", "SLOW=1 BREAK=12", "BREAK=13-22", "BREAK=30-39", "BREAK=40-49", "BREAK=51-59", "BREAK=61", "SLOW=1 BREAK=62"]
+
+# Halves of layers of a round, many of them in one launch (engine/halves.py).
+[library.inkling2_stage]
+at = "decode/kernels/inkling2_stage"
+build = "nvcc"
+sources = ["stage.cu"]
+finish = "trim.py"  # takes the tensor steps out that make rows 4 to 7: a list has four rows at the most, and nobody reads those sums
+include = "models/inkling2/include"
+cuda = "12.4"
+tests = ["BREAK=1-11"]
+
+# The head in two steps, for the verdict and for the drafter's guesses.
+[library.inkling2_rank]
+at = "drafting/kernels/inkling2_rank"
+build = "nvcc"
+sources = ["rank.cu"]
+include = "models/inkling2/include"
+cuda = "12.4"
+tests = ["BREAK=1-11"]
+
+# The hand-off of a round between two boards, and the first launch of each stage.
+[library.inkling2_hop]
+at = "links/kernels/inkling2_hop"
+build = "nvcc"
+sources = ["hop.cu"]
+include = "models/inkling2/include"
+cuda = "12.4"
+tests = ["BREAK=1-15"]
+
+# Launches of a recorded graph that a word of card memory switches on and off (engine/branch.py).
+[library.inkling2_branch]
+at = "links/kernels/inkling2_branch"
+build = "nvcc"
+sources = ["branch.cu"]
+cuda = "12.4"
+tests = ["BREAK=1-3"]
+
+# Reading.
+[library.inkling2_read_attend]
+at = "prefill/kernels/inkling2_read_attend"
+build = "nvcc"
+sources = ["attend.cu", "context.cu", "finish.cu", "kv.cu", "multiply.cu"]
+include = "models/inkling2/include"
+cuda = "12.4"
+spills = "what a block of the attention needs again after its far steps lies in memory while they run; their own loop touches none of it"
+tests = ["BREAK=1-22", "BREAK=26-28", "KV8=1", "KV8=1 BREAK=23-25"]
+
+[library.inkling2_read_experts]
+at = "prefill/kernels/inkling2_read_experts"
+build = "nvcc"
+sources = ["route.cu", "group.cu", "experts.cu"]
+include = "models/inkling2/include"
+cuda = "12.4"
+spills = "a block of the tallest tiles keeps 13 numbers in memory and reads two or three of them in a turn of 1,600 instructions"
+tests = ["BREAK=1-12"]
+
+# 168 registers: nine warps put three on one of the four register banks of a compute unit, 16,384 each. With more a launch is refused (CUDA error 701).
+[library.inkling2_read_move]
+at = "prefill/kernels/inkling2_read_move"
+build = "nvcc"
+sources = ["read_move.cu"]
+include = "models/inkling2/include"
+cuda = "12.4"
+cuda_flags = ["-std=c++17", "-O3", "-gencode", "arch=compute_70,code=sm_70", "--fmad=false", "--diag-error=940", "-Xcompiler=-Werror=return-type,-fPIC,-fvisibility=default",
+              "--ptxas-options=-v,--maxrregcount=168", "-lineinfo", "-shared"]
+spills = "eight blocks with two later queries keep four counters in memory, read once a row"
+tests = ["FEW", "FEW BREAK=1-13"]
+
+# No kernel in it: the callbacks and copies of the hand-off of a chunk between two boards. -lcuda stands before the sources, so the linker is told to keep it.
+[library.inkling2_read_hop]
+at = "links/kernels/inkling2_read_hop"
+build = "nvcc"
+sources = ["read_hop.cpp"]
+cuda = "12.4"
+cuda_flags = ["-std=c++17", "-O2", "-Xcompiler=-fPIC,-Wall,-Werror=return-type", "-shared", "-Xlinker=--no-as-needed", "-lcuda"]
+tests = ["BREAK=1-6"]
+
+# A chunk's beginning, its crossing to the next board and its end, beside the layers.
+[library.inkling2_read_edge]
+at = "links/kernels/inkling2_read_edge"
+build = "nvcc"
+sources = ["read_edge.cu"]
+include = "models/inkling2/include"
+cuda = "12.4"
+tests = ["BREAK=1-11"]
+
+# The conversations kept in the host's memory; every source goes through the CUDA compiler.
+[library.inkling2_store]
+at = "caching/inkling2_store"
+build = "nvcc"
+sources = ["mark.cu", "store.cpp", "bind.cpp"]
+cuda = "12.4"
+cuda_flags = ["-std=c++17", "-O3", "-gencode", "arch=compute_70,code=sm_70", "-Xcompiler=-Wall,-Wextra,-static-libstdc++,-static-libgcc,-pthread,-fPIC", "-Xptxas=-v",
+              "-shared", "-Xlinker=--no-as-needed", "-lcuda", "-x", "cu"]
+
+# The threads that decide and launch. No CUDA in it: it loads the driver's library itself.
+[library.inkling2_run]
+at = "models/inkling2/run"
+build = "nvcc"
+sources = ["desk.cpp", "runner.cpp"]
+include = "models/inkling2/include"
+cuda = "12.4"
+cuda_flags = ["-std=c++17", "-O2", "--cudart=none", "-Xcompiler=-g1,-Wall,-Wextra,-Werror,-fPIC,-pthread,-static-libstdc++,-static-libgcc", "-shared"]
+tests = ["BREAK=45"]

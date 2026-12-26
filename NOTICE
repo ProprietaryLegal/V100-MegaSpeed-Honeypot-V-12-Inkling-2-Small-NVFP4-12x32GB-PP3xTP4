@@ -1,0 +1,16 @@
+PLI Labs - Volta 12X AmPLIfy for Inkling 2 Small
+Copyright 2026 Proprietary Legal Intelligence LLC
+
+Original code and documentation by PLI Labs are licensed under the Apache
+License, Version 2.0. See LICENSE.
+
+Portions of the expert kernels, layouts, sample filter and test reader are adapted from
+work by the vLLM contributors (Apache-2.0) and v100-skinny contributors
+(MIT). These files retain their notices. See LICENSES/MIT-v100-skinny.txt
+and CREDITS.md for the sources and the changes.
+
+The model, tokenizer and weights are distributed separately. Inkling 2 Small
+is by Thinking Machines Lab. This release uses btbtyler09's NVFP4 version.
+The model is licensed under Apache-2.0. Its use is also subject to Thinking
+Machines Lab's Model Acceptable Use Policy at
+https://thinkingmachines.ai/model-acceptable-use-policy

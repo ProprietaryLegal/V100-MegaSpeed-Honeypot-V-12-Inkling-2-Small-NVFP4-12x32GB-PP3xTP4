@@ -1,0 +1,9 @@
+# Release history
+
+## December 2026
+
+We built a text server for Inkling 2 Small on three NVLink groups of four Tesla V100-SXM2 cards. This release includes the engine, CUDA kernels, model downloader and converter, calibration programs, local tests, live checks and HTTP benchmark.
+
+We use the checkpoint's NVFP4 expert codes, calibrated 8- and 9-bit dense matrices, 8-bit global attention history and a separate ranking pass over candidate tokens. We added the drafter, overlapping work across stages and a host memory store for returning conversations.
+
+[What worked](docs/what-worked.md) records the development measurements and the changes we set aside. The [README](README.md) gives the speeds and conditions we measured before the repairs. A load test stopped after 38 minutes. We changed how the drafter stores intermediate results so that a writer cannot overwrite them while a slower reader still needs them.
