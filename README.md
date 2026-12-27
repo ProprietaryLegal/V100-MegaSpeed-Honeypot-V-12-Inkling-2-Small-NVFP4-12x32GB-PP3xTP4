@@ -37,6 +37,11 @@ Run `scripts/bench.sh` to measure the server and `scripts/stop.sh` to stop it. [
 We measured one running server over loopback HTTP on December 26, 2026, before [two repairs to the drafter](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-Inkling-2-Small-NVFP4-12xV100-SXM2-PP3xTP4/blob/main/docs/what-worked.md#a-reader-could-miss-a-layer). It had twelve 32 GB Tesla V100-SXM2 cards. Each of the three groups had four cards linked by NVLink. The input group ran at a power limit of 185 W per card and a memory clock of 1,053 MHz. The middle group ran at 185 W and 877 MHz. The output group ran at 200 W and 1,053 MHz. The groups communicate across PCIe.
 
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/context-dark.svg">
+  <img alt="Tokens per second by context: reading a new prompt from 1K to 420K tokens, and writing code, reasoning, legal text and prose from 1K to 252K" src="docs/img/context-light.svg" width="880">
+</picture>
+
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/speed-dark.svg">
   <img alt="Inkling writing speed on code and legal text by opening length, and seconds to the first token for a new prompt" src="docs/img/speed-light.svg" width="880">
 </picture>
