@@ -122,11 +122,13 @@ Our V100s have no native NVFP4 instruction. We rearranged the expert weights so 
 
 This build serves text only. We tested one machine. Each chat can use up to 425,000 tokens including its answer. Up to eight turns can run at once, sharing 1,398,080 token positions on the cards. The server has no user authentication or TLS. Keep it on a trusted host.
 
-We built the serving libraries from a fresh clone and passed all 369 CPU tests. We also converted all 48 layers, the embeddings, the output head and the drafter from a local copy of the NVFP4 checkpoint. With the published calibration files and index, all 594 model files matched the SHA-256 manifest.
+We built the serving libraries from a fresh public clone. Without signing in, we downloaded all 594 model files from Hugging Face into an empty model directory. Every SHA-256 checksum matched. The dry start and all 369 CPU tests passed.
+
+We also converted all 48 layers, the embeddings, the output head and the drafter from a local copy of the NVFP4 checkpoint. With the published calibration files and index, all 594 model files matched the SHA-256 manifest.
 
 For the twelve-card test we used a clean checkout and local copies of the model files. We checked a streamed answer against the reference, received a chat reply and stopped the server cleanly. In 35 of 36 answers, the model included the requested section number or passage from Title 28.
 
-We have not repeated the full calibration from scratch, tested the full server on another machine or verified a fresh download of the complete model from the Hub.
+We ran the installation steps separately and have not repeated the full calibration from scratch or tested the full server on another machine.
 
 ## License
 
