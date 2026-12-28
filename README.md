@@ -2,8 +2,6 @@
 
 **Volta 12X AmPLIfy** · Nick Mermiges, Esq., [PLI Labs](https://proprietarylegal.com/labs.html)
 
-**The model files are still being uploaded.**
-
 We serve [Inkling 2 Small](https://huggingface.co/thinkingmachines/Inkling-2-Small) on twelve 32 GB Tesla V100-SXM2 cards. We built the engine, the CUDA kernels and the text server here. Download [the model files](https://huggingface.co/ProprietaryLegal/Volta-12X-AmPLIfy-Inkling-2-Small-NVFP4-12xV100-SXM2-PP3xTP4) ready for this layout or [convert the NVFP4 checkpoint](RUNNING.md#convert-from-the-original-checkpoint).
 
 On a new 128,000-token prompt, we waited **11.56 seconds** on average for the answer to begin. Adding 877 tokens to a chat of that size took **0.279 seconds** on average. At an opening length of 127,642 tokens, one chat wrote **277.0 tokens per second on legal text** and **383.0 on code** at temperature zero. The [measurements](#measurements) give the run counts, clocks and power settings.
@@ -124,7 +122,9 @@ Our V100s have no native NVFP4 instruction. We rearranged the expert weights so 
 
 This build serves text only. We tested one machine. Each chat can use up to 425,000 tokens including its answer. Up to eight turns can run at once, sharing 1,398,080 token positions on the cards. The server has no user authentication or TLS. Keep it on a trusted host.
 
-We built the serving libraries from a fresh clone, installed the public tokenizer and prompt format, linked the local release files and passed all 369 CPU tests. We read and checked every model file against the SHA-256 manifest. After correcting how the hardware check reads the device list, we started the full model from a clean checkout on twelve cards, checked a streaming completion against the reference and received a nonempty chat answer with a token count.
+We built the serving libraries from a fresh clone and passed all 369 CPU tests. We also converted all 48 layers, the embeddings, the output head and the drafter from a local copy of the NVFP4 checkpoint. With the published calibration files and index, all 594 model files matched the SHA-256 manifest.
+
+For the twelve-card test we used a clean checkout and local copies of the model files. We checked a streamed answer against the reference, received a chat reply and stopped the server cleanly. In 35 of 36 answers, the model included the requested section number or passage from Title 28.
 
 We have not repeated the full calibration from scratch, tested the full server on another machine or verified a fresh download of the complete model from the Hub.
 
