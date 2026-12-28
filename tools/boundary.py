@@ -30,6 +30,8 @@ for path in sorted(ROOT.rglob("*")):
         bad.append(f"artifact {name}")
         continue
     files += 1
+    if name == Path("docs/img/banner.png"):  # the one picture that is not text
+        continue
     data = path.read_bytes()
     if b"\0" in data:
         bad.append(f"binary file {name}")

@@ -1,8 +1,12 @@
-# Inkling 2 Small on twelve Volta V100s
+# V100 Mega Speed Honeypot V-12: Inkling 2 Small on twelve Tesla V100s
 
-**Volta 12X AmPLIfy** · Nick Mermiges, Esq., [PLI Labs](https://proprietarylegal.com/labs.html)
+![V100 Mega Speed Honeypot V-12, Inkling 2 Small on twelve V100s: at 128K it reads 11,070 tokens a second, writes 383 on code in one chat and 554 on legal text in four, and begins to answer a next turn after 0.28 seconds](docs/img/banner.png)
 
-We serve [Inkling 2 Small](https://huggingface.co/thinkingmachines/Inkling-2-Small) on twelve 32 GB Tesla V100-SXM2 cards. We built the engine, the CUDA kernels and the text server here. Download [the model files](https://huggingface.co/ProprietaryLegal/Volta-12X-AmPLIfy-Inkling-2-Small-NVFP4-12xV100-SXM2-PP3xTP4) ready for this layout or [convert the NVFP4 checkpoint](RUNNING.md#convert-from-the-original-checkpoint).
+Nick Mermiges, Esq., [PLI Labs](https://proprietarylegal.com/labs.html)
+
+The number is the number of cards. Until December 28, 2026 this build was called **Volta 12X AmPLIfy**. Old links lead here.
+
+We serve [Inkling 2 Small](https://huggingface.co/thinkingmachines/Inkling-2-Small) on twelve 32 GB Tesla V100-SXM2 cards. We built the engine, the CUDA kernels and the text server here. Download [the model files](https://huggingface.co/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-Inkling-2-Small-NVFP4-12x32GB-PP3xTP4) ready for this layout or [convert the NVFP4 checkpoint](RUNNING.md#convert-from-the-original-checkpoint).
 
 On a new 128,000-token prompt, we waited **11.56 seconds** on average for the answer to begin. Adding 877 tokens to a chat of that size took **0.279 seconds** on average. At an opening length of 127,642 tokens, one chat wrote **277.0 tokens per second on legal text** and **383.0 on code** at temperature zero. The [measurements](#measurements) give the run counts, clocks and power settings.
 
@@ -15,8 +19,8 @@ Use an x86-64 Linux host with three NVLink groups of four V100s, at least 130 Gi
 Read the [requirements and device order](RUNNING.md#before-starting). Set `CUDA_VISIBLE_DEVICES` in the shell to the twelve full GPU UUIDs in that order. Then run
 
 ```bash
-git clone https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-Inkling-2-Small-NVFP4-12xV100-SXM2-PP3xTP4.git inkling-volta
-cd inkling-volta
+git clone https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-Inkling-2-Small-NVFP4-12x32GB-PP3xTP4.git honeypot-v-12-inkling
+cd honeypot-v-12-inkling
 scripts/install.sh
 ```
 
@@ -32,7 +36,7 @@ Run `scripts/bench.sh` to measure the server and `scripts/stop.sh` to stop it. [
 
 ## Measurements
 
-We measured one running server over loopback HTTP on December 26, 2026, before [two repairs to the drafter](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-Inkling-2-Small-NVFP4-12xV100-SXM2-PP3xTP4/blob/main/docs/what-worked.md#a-reader-could-miss-a-layer). It had twelve 32 GB Tesla V100-SXM2 cards. Each of the three groups had four cards linked by NVLink. The input group ran at a power limit of 185 W per card and a memory clock of 1,053 MHz. The middle group ran at 185 W and 877 MHz. The output group ran at 200 W and 1,053 MHz. The groups communicate across PCIe.
+We measured one running server over loopback HTTP on December 26, 2026, before [two repairs to the drafter](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-Inkling-2-Small-NVFP4-12x32GB-PP3xTP4/blob/main/docs/what-worked.md#a-reader-could-miss-a-layer). It had twelve 32 GB Tesla V100-SXM2 cards. Each of the three groups had four cards linked by NVLink. The input group ran at a power limit of 185 W per card and a memory clock of 1,053 MHz. The middle group ran at 185 W and 877 MHz. The output group ran at 200 W and 1,053 MHz. The groups communicate across PCIe.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/context-dark.svg">
