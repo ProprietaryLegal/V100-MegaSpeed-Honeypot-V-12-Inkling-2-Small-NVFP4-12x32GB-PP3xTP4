@@ -1,6 +1,6 @@
-# V100 Mega Speed Honeypot V-12: Inkling 2 Small on twelve Tesla V100s
+# V100 Megaspeed Honeypot V-12: Inkling 2 Small on twelve Tesla V100s
 
-![V100 Mega Speed Honeypot V-12, Inkling 2 Small on twelve V100s: at 128K it reads 11,070 tokens a second, writes 383 on code in one chat and 554 on legal text in four, and begins to answer a next turn after 0.28 seconds](docs/img/banner.png)
+![V100 Megaspeed Honeypot V-12, Inkling 2 Small on twelve V100s: at 128K it reads 11,070 tokens a second, writes 383 on code in one chat and 554 on legal text in four, and begins to answer a next turn after 0.28 seconds](docs/img/banner.png)
 
 Nick Mermiges, Esq., [PLI Labs](https://proprietarylegal.com/labs.html)
 

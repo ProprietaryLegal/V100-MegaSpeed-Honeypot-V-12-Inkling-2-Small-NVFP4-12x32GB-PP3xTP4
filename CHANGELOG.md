@@ -2,7 +2,7 @@
 
 ## December 28, 2026: new name
 
-This build is now the **V100 Mega Speed Honeypot V-12**; the number is the number of cards. It was called Volta 12X AmPLIfy. GitHub and Hugging Face lead old links, clones and downloads to the new addresses. The code, the settings and the model files are the same.
+This build is now the **V100 Megaspeed Honeypot V-12**; the number is the number of cards. It was called Volta 12X AmPLIfy. GitHub and Hugging Face lead old links, clones and downloads to the new addresses. The code, the settings and the model files are the same.
 
 ## December 2026
 
