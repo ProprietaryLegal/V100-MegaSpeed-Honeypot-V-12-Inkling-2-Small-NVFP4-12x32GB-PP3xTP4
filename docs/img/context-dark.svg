@@ -1,91 +1,91 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="520" viewBox="0 0 880 520" role="img" aria-labelledby="title desc">
 <title id="title">Inkling 2 Small  /  Speed by context</title><desc id="desc">Tokens per second for reading a new prompt and for writing, by tokens of context.</desc>
-<rect width="100%" height="100%" fill="#1a1a19"/>
+<rect width="100%" height="100%" fill="#00274c"/>
 <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">
-<text x="24.00" y="33.00" text-anchor="start" font-size="20" font-weight="600" fill="#fcfcfb">Inkling 2 Small  /  Speed by context</text>
-<text x="24.00" y="57.00" text-anchor="start" font-size="14" font-weight="400" fill="#c2c3bc">Twelve 32 GB V100s  ·  December 26, 2026</text>
-<path d="M24 75 L856 75" stroke="#424541" fill="none"/>
-<path d="M440 94 L440 369" stroke="#424541" fill="none"/>
-<path d="M440 369 L440 489" stroke="#424541" fill="none"/>
-<text x="24.00" y="104.00" text-anchor="start" font-size="17" font-weight="600" fill="#fcfcfb">Reading a new prompt, tokens per second</text>
-<text x="24.00" y="126.00" text-anchor="start" font-size="14" font-weight="400" fill="#c2c3bc">One chat  ·  Two runs at each length</text>
-<path d="M62 446 L404 446" stroke="#424541" fill="none"/>
-<text x="53.00" y="451.00" text-anchor="end" font-size="13" font-weight="400" fill="#c2c3bc">0</text>
-<path d="M62 350 L404 350" stroke="#424541" fill="none"/>
-<text x="53.00" y="355.00" text-anchor="end" font-size="13" font-weight="400" fill="#c2c3bc">4K</text>
-<path d="M62 254 L404 254" stroke="#424541" fill="none"/>
-<text x="53.00" y="259.00" text-anchor="end" font-size="13" font-weight="400" fill="#c2c3bc">8K</text>
-<path d="M62 158 L404 158" stroke="#424541" fill="none"/>
-<text x="53.00" y="163.00" text-anchor="end" font-size="13" font-weight="400" fill="#c2c3bc">12K</text>
-<text x="62.83" y="467.00" text-anchor="middle" font-size="13" font-weight="400" fill="#c2c3bc">1K</text>
-<text x="111.98" y="467.00" text-anchor="middle" font-size="13" font-weight="400" fill="#c2c3bc">61K</text>
-<text x="165.84" y="467.00" text-anchor="middle" font-size="13" font-weight="400" fill="#c2c3bc">128K</text>
-<text x="266.92" y="467.00" text-anchor="middle" font-size="13" font-weight="400" fill="#c2c3bc">252K</text>
-<text x="404.00" y="467.00" text-anchor="middle" font-size="13" font-weight="400" fill="#c2c3bc">420K</text>
-<text x="233.00" y="489.00" text-anchor="middle" font-size="13" font-weight="400" fill="#c2c3bc">Tokens of context</text>
-<path d="M62.8 328.3 L75.3 183.5 L112.0 162.8 L138.6 164.4 L165.8 180.9 L266.9 224.3 L404.0 267.2" stroke="#338ced" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
-<circle cx="62.8" cy="328.3" r="4.5" fill="#338ced" stroke="#1a1a19" stroke-width="2"/>
-<circle cx="75.3" cy="183.5" r="4.5" fill="#338ced" stroke="#1a1a19" stroke-width="2"/>
-<circle cx="112.0" cy="162.8" r="4.5" fill="#338ced" stroke="#1a1a19" stroke-width="2"/>
-<circle cx="138.6" cy="164.4" r="4.5" fill="#338ced" stroke="#1a1a19" stroke-width="2"/>
-<circle cx="165.8" cy="180.9" r="4.5" fill="#338ced" stroke="#1a1a19" stroke-width="2"/>
-<circle cx="266.9" cy="224.3" r="4.5" fill="#338ced" stroke="#1a1a19" stroke-width="2"/>
-<circle cx="404.0" cy="267.2" r="4.5" fill="#338ced" stroke="#1a1a19" stroke-width="2"/>
-<text x="73.83" y="333.30" text-anchor="start" font-size="14" font-weight="600" fill="#fcfcfb">4,904</text>
-<text x="111.98" y="150.80" text-anchor="middle" font-size="14" font-weight="600" fill="#fcfcfb">11,800</text>
-<text x="172.84" y="173.87" text-anchor="start" font-size="14" font-weight="600" fill="#fcfcfb">11,047</text>
-<text x="266.92" y="212.34" text-anchor="middle" font-size="14" font-weight="600" fill="#fcfcfb">9,236</text>
-<text x="404.00" y="255.25" text-anchor="middle" font-size="14" font-weight="600" fill="#fcfcfb">7,448</text>
-<text x="464.00" y="104.00" text-anchor="start" font-size="17" font-weight="600" fill="#fcfcfb">Writing, tokens per second</text>
-<text x="464.00" y="126.00" text-anchor="start" font-size="14" font-weight="400" fill="#c2c3bc">One chat  ·  Temperature 0  ·  Two questions a point</text>
-<path d="M502 446 L744 446" stroke="#424541" fill="none"/>
-<text x="493.00" y="451.00" text-anchor="end" font-size="13" font-weight="400" fill="#c2c3bc">0</text>
-<path d="M502 350 L744 350" stroke="#424541" fill="none"/>
-<text x="493.00" y="355.00" text-anchor="end" font-size="13" font-weight="400" fill="#c2c3bc">200</text>
-<path d="M502 254 L744 254" stroke="#424541" fill="none"/>
-<text x="493.00" y="259.00" text-anchor="end" font-size="13" font-weight="400" fill="#c2c3bc">400</text>
-<path d="M502 158 L744 158" stroke="#424541" fill="none"/>
-<text x="493.00" y="163.00" text-anchor="end" font-size="13" font-weight="400" fill="#c2c3bc">600</text>
-<text x="542.82" y="467.00" text-anchor="middle" font-size="13" font-weight="400" fill="#c2c3bc">1K</text>
-<text x="591.27" y="467.00" text-anchor="middle" font-size="13" font-weight="400" fill="#c2c3bc">61K</text>
-<text x="644.36" y="467.00" text-anchor="middle" font-size="13" font-weight="400" fill="#c2c3bc">128K</text>
-<text x="744.00" y="467.00" text-anchor="middle" font-size="13" font-weight="400" fill="#c2c3bc">252K</text>
-<text x="643.00" y="489.00" text-anchor="middle" font-size="13" font-weight="400" fill="#c2c3bc">Tokens of context</text>
-<path d="M542.8 201.2 L591.3 286.6 L644.4 262.2 L744.0 307.0" stroke="#338ced" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
-<circle cx="542.8" cy="201.2" r="4.5" fill="#338ced" stroke="#1a1a19" stroke-width="2"/>
-<circle cx="591.3" cy="286.6" r="4.5" fill="#338ced" stroke="#1a1a19" stroke-width="2"/>
-<circle cx="644.4" cy="262.2" r="4.5" fill="#338ced" stroke="#1a1a19" stroke-width="2"/>
-<circle cx="744.0" cy="307.0" r="4.5" fill="#338ced" stroke="#1a1a19" stroke-width="2"/>
-<text x="533.82" y="206.25" text-anchor="end" font-size="14" font-weight="600" fill="#fcfcfb">510</text>
-<path d="M542.8 289.0 L591.3 303.6 L644.4 313.0 L744.0 315.7" stroke="#e76624" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
-<circle cx="542.8" cy="289.0" r="4.5" fill="#e76624" stroke="#1a1a19" stroke-width="2"/>
-<circle cx="591.3" cy="303.6" r="4.5" fill="#e76624" stroke="#1a1a19" stroke-width="2"/>
-<circle cx="644.4" cy="313.0" r="4.5" fill="#e76624" stroke="#1a1a19" stroke-width="2"/>
-<circle cx="744.0" cy="315.7" r="4.5" fill="#e76624" stroke="#1a1a19" stroke-width="2"/>
-<text x="533.82" y="294.04" text-anchor="end" font-size="14" font-weight="600" fill="#fcfcfb">327</text>
-<path d="M542.8 247.4 L591.3 272.8 L644.4 268.3 L744.0 291.9" stroke="#00a888" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
-<circle cx="542.8" cy="247.4" r="4.5" fill="#00a888" stroke="#1a1a19" stroke-width="2"/>
-<circle cx="591.3" cy="272.8" r="4.5" fill="#00a888" stroke="#1a1a19" stroke-width="2"/>
-<circle cx="644.4" cy="268.3" r="4.5" fill="#00a888" stroke="#1a1a19" stroke-width="2"/>
-<circle cx="744.0" cy="291.9" r="4.5" fill="#00a888" stroke="#1a1a19" stroke-width="2"/>
-<text x="533.82" y="252.42" text-anchor="end" font-size="14" font-weight="600" fill="#fcfcfb">414</text>
-<path d="M542.8 312.9 L591.3 317.6 L644.4 323.0 L744.0 334.2" stroke="#9887ef" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
-<circle cx="542.8" cy="312.9" r="4.5" fill="#9887ef" stroke="#1a1a19" stroke-width="2"/>
-<circle cx="591.3" cy="317.6" r="4.5" fill="#9887ef" stroke="#1a1a19" stroke-width="2"/>
-<circle cx="644.4" cy="323.0" r="4.5" fill="#9887ef" stroke="#1a1a19" stroke-width="2"/>
-<circle cx="744.0" cy="334.2" r="4.5" fill="#9887ef" stroke="#1a1a19" stroke-width="2"/>
-<text x="533.82" y="317.94" text-anchor="end" font-size="14" font-weight="600" fill="#fcfcfb">277</text>
-<path d="M750.0 291.9 L758.0 288.9" stroke="#00a888" fill="none"/>
-<text x="762.00" y="293.87" text-anchor="start" font-size="14" font-weight="600" fill="#fcfcfb">321</text>
-<text x="791.00" y="293.87" text-anchor="start" font-size="14" font-weight="400" fill="#fcfcfb">Reasoning</text>
-<path d="M750.0 307.0 L758.0 304.9" stroke="#338ced" fill="none"/>
-<text x="762.00" y="309.87" text-anchor="start" font-size="14" font-weight="600" fill="#fcfcfb">290</text>
-<text x="791.00" y="309.87" text-anchor="start" font-size="14" font-weight="400" fill="#fcfcfb">Code</text>
-<path d="M750.0 315.7 L758.0 320.9" stroke="#e76624" fill="none"/>
-<text x="762.00" y="325.87" text-anchor="start" font-size="14" font-weight="600" fill="#fcfcfb">271</text>
-<text x="791.00" y="325.87" text-anchor="start" font-size="14" font-weight="400" fill="#fcfcfb">Law</text>
-<path d="M750.0 334.2 L758.0 336.9" stroke="#9887ef" fill="none"/>
-<text x="762.00" y="341.87" text-anchor="start" font-size="14" font-weight="600" fill="#fcfcfb">233</text>
-<text x="791.00" y="341.87" text-anchor="start" font-size="14" font-weight="400" fill="#fcfcfb">Prose</text>
+<text x="24.00" y="33.00" text-anchor="start" font-size="20" font-weight="600" fill="#ffffff">Inkling 2 Small  /  Speed by context</text>
+<text x="24.00" y="57.00" text-anchor="start" font-size="14" font-weight="400" fill="#b9cbe0">Twelve 32 GB V100s  ·  December 26, 2026</text>
+<path d="M24 75 L856 75" stroke="#1f4b7a" fill="none"/>
+<path d="M440 94 L440 369" stroke="#1f4b7a" fill="none"/>
+<path d="M440 369 L440 489" stroke="#1f4b7a" fill="none"/>
+<text x="24.00" y="104.00" text-anchor="start" font-size="17" font-weight="600" fill="#ffffff">Reading a new prompt, tokens per second</text>
+<text x="24.00" y="126.00" text-anchor="start" font-size="14" font-weight="400" fill="#b9cbe0">One chat  ·  Two runs at each length</text>
+<path d="M62 446 L404 446" stroke="#1f4b7a" fill="none"/>
+<text x="53.00" y="451.00" text-anchor="end" font-size="13" font-weight="400" fill="#b9cbe0">0</text>
+<path d="M62 350 L404 350" stroke="#1f4b7a" fill="none"/>
+<text x="53.00" y="355.00" text-anchor="end" font-size="13" font-weight="400" fill="#b9cbe0">4K</text>
+<path d="M62 254 L404 254" stroke="#1f4b7a" fill="none"/>
+<text x="53.00" y="259.00" text-anchor="end" font-size="13" font-weight="400" fill="#b9cbe0">8K</text>
+<path d="M62 158 L404 158" stroke="#1f4b7a" fill="none"/>
+<text x="53.00" y="163.00" text-anchor="end" font-size="13" font-weight="400" fill="#b9cbe0">12K</text>
+<text x="62.83" y="467.00" text-anchor="middle" font-size="13" font-weight="400" fill="#b9cbe0">1K</text>
+<text x="111.98" y="467.00" text-anchor="middle" font-size="13" font-weight="400" fill="#b9cbe0">61K</text>
+<text x="165.84" y="467.00" text-anchor="middle" font-size="13" font-weight="400" fill="#b9cbe0">128K</text>
+<text x="266.92" y="467.00" text-anchor="middle" font-size="13" font-weight="400" fill="#b9cbe0">252K</text>
+<text x="404.00" y="467.00" text-anchor="middle" font-size="13" font-weight="400" fill="#b9cbe0">420K</text>
+<text x="233.00" y="489.00" text-anchor="middle" font-size="13" font-weight="400" fill="#b9cbe0">Tokens of context</text>
+<path d="M62.8 328.3 L75.3 183.5 L112.0 162.8 L138.6 164.4 L165.8 180.9 L266.9 224.3 L404.0 267.2" stroke="#ffcb05" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<circle cx="62.8" cy="328.3" r="4.5" fill="#ffcb05" stroke="#00274c" stroke-width="2"/>
+<circle cx="75.3" cy="183.5" r="4.5" fill="#ffcb05" stroke="#00274c" stroke-width="2"/>
+<circle cx="112.0" cy="162.8" r="4.5" fill="#ffcb05" stroke="#00274c" stroke-width="2"/>
+<circle cx="138.6" cy="164.4" r="4.5" fill="#ffcb05" stroke="#00274c" stroke-width="2"/>
+<circle cx="165.8" cy="180.9" r="4.5" fill="#ffcb05" stroke="#00274c" stroke-width="2"/>
+<circle cx="266.9" cy="224.3" r="4.5" fill="#ffcb05" stroke="#00274c" stroke-width="2"/>
+<circle cx="404.0" cy="267.2" r="4.5" fill="#ffcb05" stroke="#00274c" stroke-width="2"/>
+<text x="73.83" y="333.30" text-anchor="start" font-size="14" font-weight="600" fill="#ffffff">4,904</text>
+<text x="111.98" y="150.80" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">11,800</text>
+<text x="172.84" y="173.87" text-anchor="start" font-size="14" font-weight="600" fill="#ffffff">11,047</text>
+<text x="266.92" y="212.34" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">9,236</text>
+<text x="404.00" y="255.25" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">7,448</text>
+<text x="464.00" y="104.00" text-anchor="start" font-size="17" font-weight="600" fill="#ffffff">Writing, tokens per second</text>
+<text x="464.00" y="126.00" text-anchor="start" font-size="14" font-weight="400" fill="#b9cbe0">One chat  ·  Temperature 0  ·  Two questions a point</text>
+<path d="M502 446 L744 446" stroke="#1f4b7a" fill="none"/>
+<text x="493.00" y="451.00" text-anchor="end" font-size="13" font-weight="400" fill="#b9cbe0">0</text>
+<path d="M502 350 L744 350" stroke="#1f4b7a" fill="none"/>
+<text x="493.00" y="355.00" text-anchor="end" font-size="13" font-weight="400" fill="#b9cbe0">200</text>
+<path d="M502 254 L744 254" stroke="#1f4b7a" fill="none"/>
+<text x="493.00" y="259.00" text-anchor="end" font-size="13" font-weight="400" fill="#b9cbe0">400</text>
+<path d="M502 158 L744 158" stroke="#1f4b7a" fill="none"/>
+<text x="493.00" y="163.00" text-anchor="end" font-size="13" font-weight="400" fill="#b9cbe0">600</text>
+<text x="542.82" y="467.00" text-anchor="middle" font-size="13" font-weight="400" fill="#b9cbe0">1K</text>
+<text x="591.27" y="467.00" text-anchor="middle" font-size="13" font-weight="400" fill="#b9cbe0">61K</text>
+<text x="644.36" y="467.00" text-anchor="middle" font-size="13" font-weight="400" fill="#b9cbe0">128K</text>
+<text x="744.00" y="467.00" text-anchor="middle" font-size="13" font-weight="400" fill="#b9cbe0">252K</text>
+<text x="643.00" y="489.00" text-anchor="middle" font-size="13" font-weight="400" fill="#b9cbe0">Tokens of context</text>
+<path d="M542.8 201.2 L591.3 286.6 L644.4 262.2 L744.0 307.0" stroke="#ffcb05" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<circle cx="542.8" cy="201.2" r="4.5" fill="#ffcb05" stroke="#00274c" stroke-width="2"/>
+<circle cx="591.3" cy="286.6" r="4.5" fill="#ffcb05" stroke="#00274c" stroke-width="2"/>
+<circle cx="644.4" cy="262.2" r="4.5" fill="#ffcb05" stroke="#00274c" stroke-width="2"/>
+<circle cx="744.0" cy="307.0" r="4.5" fill="#ffcb05" stroke="#00274c" stroke-width="2"/>
+<text x="533.82" y="206.25" text-anchor="end" font-size="14" font-weight="600" fill="#ffffff">510</text>
+<path d="M542.8 289.0 L591.3 303.6 L644.4 313.0 L744.0 315.7" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<circle cx="542.8" cy="289.0" r="4.5" fill="#ffffff" stroke="#00274c" stroke-width="2"/>
+<circle cx="591.3" cy="303.6" r="4.5" fill="#ffffff" stroke="#00274c" stroke-width="2"/>
+<circle cx="644.4" cy="313.0" r="4.5" fill="#ffffff" stroke="#00274c" stroke-width="2"/>
+<circle cx="744.0" cy="315.7" r="4.5" fill="#ffffff" stroke="#00274c" stroke-width="2"/>
+<text x="533.82" y="294.04" text-anchor="end" font-size="14" font-weight="600" fill="#ffffff">327</text>
+<path d="M542.8 247.4 L591.3 272.8 L644.4 268.3 L744.0 291.9" stroke="#7bd9be" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<circle cx="542.8" cy="247.4" r="4.5" fill="#7bd9be" stroke="#00274c" stroke-width="2"/>
+<circle cx="591.3" cy="272.8" r="4.5" fill="#7bd9be" stroke="#00274c" stroke-width="2"/>
+<circle cx="644.4" cy="268.3" r="4.5" fill="#7bd9be" stroke="#00274c" stroke-width="2"/>
+<circle cx="744.0" cy="291.9" r="4.5" fill="#7bd9be" stroke="#00274c" stroke-width="2"/>
+<text x="533.82" y="252.42" text-anchor="end" font-size="14" font-weight="600" fill="#ffffff">414</text>
+<path d="M542.8 312.9 L591.3 317.6 L644.4 323.0 L744.0 334.2" stroke="#4f9be6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<circle cx="542.8" cy="312.9" r="4.5" fill="#4f9be6" stroke="#00274c" stroke-width="2"/>
+<circle cx="591.3" cy="317.6" r="4.5" fill="#4f9be6" stroke="#00274c" stroke-width="2"/>
+<circle cx="644.4" cy="323.0" r="4.5" fill="#4f9be6" stroke="#00274c" stroke-width="2"/>
+<circle cx="744.0" cy="334.2" r="4.5" fill="#4f9be6" stroke="#00274c" stroke-width="2"/>
+<text x="533.82" y="317.94" text-anchor="end" font-size="14" font-weight="600" fill="#ffffff">277</text>
+<path d="M750.0 291.9 L758.0 288.9" stroke="#7bd9be" fill="none"/>
+<text x="762.00" y="293.87" text-anchor="start" font-size="14" font-weight="600" fill="#ffffff">321</text>
+<text x="791.00" y="293.87" text-anchor="start" font-size="14" font-weight="400" fill="#ffffff">Reasoning</text>
+<path d="M750.0 307.0 L758.0 304.9" stroke="#ffcb05" fill="none"/>
+<text x="762.00" y="309.87" text-anchor="start" font-size="14" font-weight="600" fill="#ffffff">290</text>
+<text x="791.00" y="309.87" text-anchor="start" font-size="14" font-weight="400" fill="#ffffff">Code</text>
+<path d="M750.0 315.7 L758.0 320.9" stroke="#ffffff" fill="none"/>
+<text x="762.00" y="325.87" text-anchor="start" font-size="14" font-weight="600" fill="#ffffff">271</text>
+<text x="791.00" y="325.87" text-anchor="start" font-size="14" font-weight="400" fill="#ffffff">Law</text>
+<path d="M750.0 334.2 L758.0 336.9" stroke="#4f9be6" fill="none"/>
+<text x="762.00" y="341.87" text-anchor="start" font-size="14" font-weight="600" fill="#ffffff">233</text>
+<text x="791.00" y="341.87" text-anchor="start" font-size="14" font-weight="400" fill="#ffffff">Prose</text>
 </g>
 </svg>

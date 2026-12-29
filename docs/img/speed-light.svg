@@ -1,55 +1,55 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="400" viewBox="0 0 880 400" role="img" aria-labelledby="title desc">
 <title id="title">Inkling 2 Small  /  One chat</title><desc id="desc">Writing speed by opening length and wait for the answer to start on new legal text.</desc>
-<rect width="100%" height="100%" fill="#fcfcfb"/>
+<rect width="100%" height="100%" fill="#00274c"/>
 <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">
-<text x="24.00" y="33.00" text-anchor="start" font-size="20" font-weight="600" fill="#1a1a19">Inkling 2 Small  /  One chat</text>
-<text x="24.00" y="57.00" text-anchor="start" font-size="14" font-weight="400" fill="#575954">Twelve 32 GB V100s  ·  December 26, 2026</text>
-<path d="M24 75 L856 75" stroke="#e3e3df" fill="none"/>
-<path d="M440 94 L440 369" stroke="#e3e3df" fill="none"/>
-<text x="24.00" y="104.00" text-anchor="start" font-size="17" font-weight="600" fill="#1a1a19">Writing speed in tokens per second</text>
-<text x="24.00" y="126.00" text-anchor="start" font-size="14" font-weight="400" fill="#575954">Opening tokens  ·  Two questions at temperature 0</text>
-<rect x="24" y="143" width="14.000" height="6" rx="2" fill="#2571c8"/>
-<text x="45.00" y="151.00" text-anchor="start" font-size="14" font-weight="400" fill="#1a1a19">Code</text>
-<rect x="203" y="143" width="14.000" height="6" rx="2" fill="#d95728"/>
-<text x="224.00" y="151.00" text-anchor="start" font-size="14" font-weight="400" fill="#1a1a19">Legal text</text>
-<text x="88.00" y="191.00" text-anchor="end" font-size="14" font-weight="400" fill="#1a1a19">1,024</text>
-<rect x="102" y="171" width="234.000" height="12" rx="2" fill="#2571c8"/>
-<text x="345.00" y="182.00" text-anchor="start" font-size="14" font-weight="600" fill="#1a1a19">509.9</text>
-<rect x="102" y="190" width="150.065" height="12" rx="2" fill="#d95728"/>
-<text x="261.06" y="201.00" text-anchor="start" font-size="14" font-weight="600" fill="#1a1a19">327.0</text>
-<text x="88.00" y="244.00" text-anchor="end" font-size="14" font-weight="400" fill="#1a1a19">61,440</text>
-<rect x="102" y="224" width="152.405" height="12" rx="2" fill="#2571c8"/>
-<text x="263.41" y="235.00" text-anchor="start" font-size="14" font-weight="600" fill="#1a1a19">332.1</text>
-<rect x="102" y="243" width="136.114" height="12" rx="2" fill="#d95728"/>
-<text x="247.11" y="254.00" text-anchor="start" font-size="14" font-weight="600" fill="#1a1a19">296.6</text>
-<text x="88.00" y="297.00" text-anchor="end" font-size="14" font-weight="400" fill="#1a1a19">127,642</text>
-<rect x="102" y="277" width="175.764" height="12" rx="2" fill="#2571c8"/>
-<text x="286.76" y="288.00" text-anchor="start" font-size="14" font-weight="600" fill="#1a1a19">383.0</text>
-<rect x="102" y="296" width="127.119" height="12" rx="2" fill="#d95728"/>
-<text x="238.12" y="307.00" text-anchor="start" font-size="14" font-weight="600" fill="#1a1a19">277.0</text>
-<text x="88.00" y="350.00" text-anchor="end" font-size="14" font-weight="400" fill="#1a1a19">251,893</text>
-<rect x="102" y="330" width="132.901" height="12" rx="2" fill="#2571c8"/>
-<text x="243.90" y="341.00" text-anchor="start" font-size="14" font-weight="600" fill="#1a1a19">289.6</text>
-<rect x="102" y="349" width="124.549" height="12" rx="2" fill="#d95728"/>
-<text x="235.55" y="360.00" text-anchor="start" font-size="14" font-weight="600" fill="#1a1a19">271.4</text>
-<text x="464.00" y="104.00" text-anchor="start" font-size="17" font-weight="600" fill="#1a1a19">Time to the first token</text>
-<text x="464.00" y="126.00" text-anchor="start" font-size="14" font-weight="400" fill="#575954">New prompt from Title 28 of the U.S. Code</text>
-<text x="464.00" y="151.00" text-anchor="start" font-size="14" font-weight="600" fill="#1a1a19">Prompt tokens  /  Seconds</text>
-<text x="581.00" y="187.00" text-anchor="end" font-size="14" font-weight="400" fill="#1a1a19">1,024</text>
-<rect x="593" y="174" width="0.744" height="16" rx="2" fill="#2571c8"/>
-<text x="601.74" y="187.00" text-anchor="start" font-size="14" font-weight="600" fill="#1a1a19">0.21</text>
-<text x="581.00" y="225.00" text-anchor="end" font-size="14" font-weight="400" fill="#1a1a19">61,440</text>
-<rect x="593" y="212" width="18.462" height="16" rx="2" fill="#2571c8"/>
-<text x="619.46" y="225.00" text-anchor="start" font-size="14" font-weight="600" fill="#1a1a19">5.21</text>
-<text x="581.00" y="263.00" text-anchor="end" font-size="14" font-weight="400" fill="#1a1a19">128,000</text>
-<rect x="593" y="250" width="40.964" height="16" rx="2" fill="#2571c8"/>
-<text x="641.96" y="263.00" text-anchor="start" font-size="14" font-weight="600" fill="#1a1a19">11.56</text>
-<text x="581.00" y="301.00" text-anchor="end" font-size="14" font-weight="400" fill="#1a1a19">251,893</text>
-<rect x="593" y="288" width="96.669" height="16" rx="2" fill="#2571c8"/>
-<text x="697.67" y="301.00" text-anchor="start" font-size="14" font-weight="600" fill="#1a1a19">27.28</text>
-<text x="581.00" y="339.00" text-anchor="end" font-size="14" font-weight="400" fill="#1a1a19">420,387</text>
-<rect x="593" y="326" width="200.000" height="16" rx="2" fill="#2571c8"/>
-<text x="801.00" y="339.00" text-anchor="start" font-size="14" font-weight="600" fill="#1a1a19">56.44</text>
-<text x="464.00" y="370.00" text-anchor="start" font-size="13" font-weight="400" fill="#575954">Three runs at 128,000 tokens and two at each other length.</text>
+<text x="24.00" y="33.00" text-anchor="start" font-size="20" font-weight="600" fill="#ffffff">Inkling 2 Small  /  One chat</text>
+<text x="24.00" y="57.00" text-anchor="start" font-size="14" font-weight="400" fill="#b9cbe0">Twelve 32 GB V100s  ·  December 26, 2026</text>
+<path d="M24 75 L856 75" stroke="#1f4b7a" fill="none"/>
+<path d="M440 94 L440 369" stroke="#1f4b7a" fill="none"/>
+<text x="24.00" y="104.00" text-anchor="start" font-size="17" font-weight="600" fill="#ffffff">Writing speed in tokens per second</text>
+<text x="24.00" y="126.00" text-anchor="start" font-size="14" font-weight="400" fill="#b9cbe0">Opening tokens  ·  Two questions at temperature 0</text>
+<rect x="24" y="143" width="14.000" height="6" rx="2" fill="#ffcb05"/>
+<text x="45.00" y="151.00" text-anchor="start" font-size="14" font-weight="400" fill="#ffffff">Code</text>
+<rect x="203" y="143" width="14.000" height="6" rx="2" fill="#ffffff"/>
+<text x="224.00" y="151.00" text-anchor="start" font-size="14" font-weight="400" fill="#ffffff">Legal text</text>
+<text x="88.00" y="191.00" text-anchor="end" font-size="14" font-weight="400" fill="#ffffff">1,024</text>
+<rect x="102" y="171" width="234.000" height="12" rx="2" fill="#ffcb05"/>
+<text x="345.00" y="182.00" text-anchor="start" font-size="14" font-weight="600" fill="#ffffff">509.9</text>
+<rect x="102" y="190" width="150.065" height="12" rx="2" fill="#ffffff"/>
+<text x="261.06" y="201.00" text-anchor="start" font-size="14" font-weight="600" fill="#ffffff">327.0</text>
+<text x="88.00" y="244.00" text-anchor="end" font-size="14" font-weight="400" fill="#ffffff">61,440</text>
+<rect x="102" y="224" width="152.405" height="12" rx="2" fill="#ffcb05"/>
+<text x="263.41" y="235.00" text-anchor="start" font-size="14" font-weight="600" fill="#ffffff">332.1</text>
+<rect x="102" y="243" width="136.114" height="12" rx="2" fill="#ffffff"/>
+<text x="247.11" y="254.00" text-anchor="start" font-size="14" font-weight="600" fill="#ffffff">296.6</text>
+<text x="88.00" y="297.00" text-anchor="end" font-size="14" font-weight="400" fill="#ffffff">127,642</text>
+<rect x="102" y="277" width="175.764" height="12" rx="2" fill="#ffcb05"/>
+<text x="286.76" y="288.00" text-anchor="start" font-size="14" font-weight="600" fill="#ffffff">383.0</text>
+<rect x="102" y="296" width="127.119" height="12" rx="2" fill="#ffffff"/>
+<text x="238.12" y="307.00" text-anchor="start" font-size="14" font-weight="600" fill="#ffffff">277.0</text>
+<text x="88.00" y="350.00" text-anchor="end" font-size="14" font-weight="400" fill="#ffffff">251,893</text>
+<rect x="102" y="330" width="132.901" height="12" rx="2" fill="#ffcb05"/>
+<text x="243.90" y="341.00" text-anchor="start" font-size="14" font-weight="600" fill="#ffffff">289.6</text>
+<rect x="102" y="349" width="124.549" height="12" rx="2" fill="#ffffff"/>
+<text x="235.55" y="360.00" text-anchor="start" font-size="14" font-weight="600" fill="#ffffff">271.4</text>
+<text x="464.00" y="104.00" text-anchor="start" font-size="17" font-weight="600" fill="#ffffff">Time to the first token</text>
+<text x="464.00" y="126.00" text-anchor="start" font-size="14" font-weight="400" fill="#b9cbe0">New prompt from Title 28 of the U.S. Code</text>
+<text x="464.00" y="151.00" text-anchor="start" font-size="14" font-weight="600" fill="#ffffff">Prompt tokens  /  Seconds</text>
+<text x="581.00" y="187.00" text-anchor="end" font-size="14" font-weight="400" fill="#ffffff">1,024</text>
+<rect x="593" y="174" width="0.744" height="16" rx="2" fill="#ffcb05"/>
+<text x="601.74" y="187.00" text-anchor="start" font-size="14" font-weight="600" fill="#ffffff">0.21</text>
+<text x="581.00" y="225.00" text-anchor="end" font-size="14" font-weight="400" fill="#ffffff">61,440</text>
+<rect x="593" y="212" width="18.462" height="16" rx="2" fill="#ffcb05"/>
+<text x="619.46" y="225.00" text-anchor="start" font-size="14" font-weight="600" fill="#ffffff">5.21</text>
+<text x="581.00" y="263.00" text-anchor="end" font-size="14" font-weight="400" fill="#ffffff">128,000</text>
+<rect x="593" y="250" width="40.964" height="16" rx="2" fill="#ffcb05"/>
+<text x="641.96" y="263.00" text-anchor="start" font-size="14" font-weight="600" fill="#ffffff">11.56</text>
+<text x="581.00" y="301.00" text-anchor="end" font-size="14" font-weight="400" fill="#ffffff">251,893</text>
+<rect x="593" y="288" width="96.669" height="16" rx="2" fill="#ffcb05"/>
+<text x="697.67" y="301.00" text-anchor="start" font-size="14" font-weight="600" fill="#ffffff">27.28</text>
+<text x="581.00" y="339.00" text-anchor="end" font-size="14" font-weight="400" fill="#ffffff">420,387</text>
+<rect x="593" y="326" width="200.000" height="16" rx="2" fill="#ffcb05"/>
+<text x="801.00" y="339.00" text-anchor="start" font-size="14" font-weight="600" fill="#ffffff">56.44</text>
+<text x="464.00" y="370.00" text-anchor="start" font-size="13" font-weight="400" fill="#b9cbe0">Three runs at 128,000 tokens and two at each other length.</text>
 </g>
 </svg>

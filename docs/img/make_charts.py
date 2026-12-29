@@ -23,14 +23,13 @@ class Palette:
     ink: str
     muted: str
     grid: str
-    blue: str
-    orange: str
+    code: str
+    law: str
 
 
-THEMES = {
-    "light": Palette("#fcfcfb", "#1a1a19", "#575954", "#e3e3df", "#2571c8", "#d95728"),
-    "dark": Palette("#1a1a19", "#fcfcfb", "#c2c3bc", "#424541", "#67b1ff", "#ff8754"),
-}
+# PLI Labs' maize and blue, the same on a light and on a dark page
+MAIZE_AND_BLUE = Palette("#00274c", "#ffffff", "#b9cbe0", "#1f4b7a", "#ffcb05", "#ffffff")
+THEMES = {"light": MAIZE_AND_BLUE, "dark": MAIZE_AND_BLUE}
 
 
 class Chart:
@@ -68,14 +67,14 @@ class Chart:
                series: list[tuple[str, str, str]]) -> None:
         self.label(24, 104, title, 17, bold=True)
         self.label(24, 126, subtitle, muted=True)
-        for x, color, key in ((24, self.c.blue, first), (203, self.c.orange, second)):
+        for x, color, key in ((24, self.c.code, first), (203, self.c.law, second)):
             self.bar(x, 143, 14, 6, color)
             self.label(x + 21, 151, key)
         scale = 234 / max(float(value) for _, a, b in series for value in (a, b))
         for row, (name, a, b) in enumerate(series):
             y = 177 + row * 53
             self.label(88, y + 14, name, anchor="end")
-            for label, color, dy in ((a, self.c.blue, 0), (b, self.c.orange, 19)):
+            for label, color, dy in ((a, self.c.code, 0), (b, self.c.law, 19)):
                 length = scale * float(label)
                 self.bar(102, y + dy - 6, length, 12, color)
                 self.label(111 + length, y + dy + 5, label, bold=True)
@@ -92,7 +91,7 @@ class Chart:
             middle = y + 182 + row * (38 if len(values) == 5 else 50)
             length = scale * float(label)
             self.label(x + 141, middle + 5, name, anchor="end")
-            self.bar(x + 153, middle - 8, length, 16, self.c.blue)
+            self.bar(x + 153, middle - 8, length, 16, self.c.code)
             self.label(x + 161 + length, middle + 5, label, bold=True)
         self.label(x + 24, y + 370, foot, 13, muted=True)
 
@@ -101,12 +100,8 @@ class Chart:
         (HERE / f"{name}{extra}-{theme}.svg").write_text("\n".join(self.lines + ["</g>", "</svg>", ""]))
 
 
-CURVES = {  # text, light, dark: told apart by readers who are colour-blind, and named at the end of each line
-    "Code": ("#2571c8", "#338ced"),
-    "Law": ("#d95728", "#e76624"),
-    "Reasoning": ("#00a88a", "#00a888"),
-    "Prose": ("#8a3ab0", "#9887ef"),
-}
+# Told apart by readers who are colour-blind, and named at the end of each line.
+CURVES = {"Code": "#ffcb05", "Law": "#ffffff", "Reasoning": "#7bd9be", "Prose": "#4f9be6"}
 
 
 class Context(Chart):
@@ -115,7 +110,6 @@ class Context(Chart):
     def __init__(self, theme: str, mobile: bool):
         super().__init__(THEMES[theme], mobile, "Inkling 2 Small  /  Speed by context",
                          "Tokens per second for reading a new prompt and for writing, by tokens of context.")
-        self.theme = theme
         self.size(440 if mobile else 880, 980 if mobile else 520)
         if mobile:
             self.line(24, 522, 416, 522)
@@ -157,7 +151,7 @@ class Context(Chart):
         self.panel(0, 0, "Reading a new prompt, tokens per second", "One chat  \u00b7  Two runs at each length", 404,
                    points[-1][0], [(0, "0"), (4000, "4K"), (8000, "8K"), (12000, "12K")],
                    [(n, f"{round(n / 1000)}K") for n, _ in points if n not in (16384, 94208)])
-        self.curve(points, CURVES["Code"][self.theme == "dark"])
+        self.curve(points, CURVES["Code"])
         for tokens, rate in points:
             x, y = self.at(tokens, rate)
             if tokens == 1024:
@@ -173,7 +167,7 @@ class Context(Chart):
                    lengths[-1], [(0, "0"), (200, "200"), (400, "400"), (600, "600")],
                    [(n, f"{round(n / 1000)}K") for n in lengths], room=40)
         for name, rates in series.items():
-            self.curve(list(zip(lengths, rates)), CURVES[name][self.theme == "dark"])
+            self.curve(list(zip(lengths, rates)), CURVES[name])
             left, top = self.at(lengths[0], rates[0])
             self.label(left - 9, top + 5, f"{rates[0]:.0f}", bold=True, anchor="end")
         below = 0.0
@@ -181,7 +175,7 @@ class Context(Chart):
             right, level = self.at(lengths[-1], rates[-1])
             below = max(level - 3, below + 16)
             self.lines.append(f'<path d="M{right + 6:.1f} {level:.1f} L{right + 14:.1f} {below:.1f}" '
-                              f'stroke="{CURVES[name][self.theme == "dark"]}" fill="none"/>')
+                              f'stroke="{CURVES[name]}" fill="none"/>')
             self.label(right + 18, below + 5, f"{rates[-1]:.0f}", bold=True)
             self.label(right + 47, below + 5, name)
 
