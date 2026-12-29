@@ -1,6 +1,6 @@
 # V100 Megaspeed Honeypot V-12: Inkling 2 Small on twelve Tesla V100s
 
-![V100 Megaspeed Honeypot V-12, Inkling 2 Small on twelve V100s: at 128K it reads 11,070 tokens a second, writes 383 on code in one chat and 554 on legal text in four, and begins to answer a next turn after 0.28 seconds](docs/img/banner.png)
+![V100 Megaspeed Honeypot V-12, Inkling 2 Small on twelve V100s: at 128K it reads 11,070 tokens a second, writes 383 on code in one chat and 788 in four, and begins to answer a next turn after 0.28 seconds](docs/img/banner.png)
 
 Nick Mermiges, Esq., [PLI Labs](https://proprietarylegal.com/labs.html)
 
@@ -8,7 +8,7 @@ The number is the number of cards. Until December 28, 2026 this build was called
 
 We serve [Inkling 2 Small](https://huggingface.co/thinkingmachines/Inkling-2-Small) on twelve 32 GB Tesla V100-SXM2 cards. We built the engine, the CUDA kernels and the text server here. Download [the model files](https://huggingface.co/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-Inkling-2-Small-NVFP4-12x32GB-PP3xTP4) ready for this layout or [convert the NVFP4 checkpoint](RUNNING.md#convert-from-the-original-checkpoint).
 
-On a new 128,000-token prompt, we waited **11.56 seconds** on average for the answer to begin. Adding 877 tokens to a chat of that size took **0.279 seconds** on average. At an opening length of 127,642 tokens, one chat wrote **277.0 tokens per second on legal text** and **383.0 on code** at temperature zero. The [measurements](#measurements) give the run counts, clocks and power settings.
+On a new 128,000-token prompt, we waited **11.56 seconds** on average for the answer to begin. Adding 877 tokens to a chat of that size took **0.279 seconds** on average. At an opening length of 127,642 tokens, one chat wrote **383.0 tokens per second on code** and **277.0 on legal text** at temperature zero, and four chats wrote **788.5 together** on code. The [measurements](#measurements) give the run counts, clocks and power settings.
 
 [Run it](RUNNING.md) · [Design](docs/design.md) · [What worked and what lost time](docs/what-worked.md) · [Credits](CREDITS.md) · [Changes](CHANGELOG.md)
 
@@ -36,7 +36,7 @@ Run `scripts/bench.sh` to measure the server and `scripts/stop.sh` to stop it. [
 
 ## Measurements
 
-We measured one running server over loopback HTTP on December 26, 2026, before [two repairs to the drafter](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-Inkling-2-Small-NVFP4-12x32GB-PP3xTP4/blob/main/docs/what-worked.md#a-reader-could-miss-a-layer). It had twelve 32 GB Tesla V100-SXM2 cards. Each of the three groups had four cards linked by NVLink. The input group ran at a power limit of 185 W per card and a memory clock of 1,053 MHz. The middle group ran at 185 W and 877 MHz. The output group ran at 200 W and 1,053 MHz. The groups communicate across PCIe.
+We measured one running server over loopback HTTP on December 26, 2026, before [two repairs to the drafter](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-Inkling-2-Small-NVFP4-12x32GB-PP3xTP4/blob/main/docs/what-worked.md#a-reader-could-miss-a-layer). It had twelve 32 GB Tesla V100-SXM2 cards. Each of the three groups had four cards linked by NVLink. The input group ran at a power limit of 185 W per card and a memory clock of 1,053 MHz. The middle group ran at 185 W and 877 MHz. The output group ran at 200 W and 1,053 MHz. The groups communicate across PCIe. The several chats on code followed on December 29, on the same cards and settings, with both repairs in.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/context-dark.svg">
@@ -67,10 +67,25 @@ We report mean output tokens per second after the opening piece of the streamed 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/chats-dark.svg">
-  <img alt="Combined writing speed of one to four chats and seconds to answer a follow-up" src="docs/img/chats-light.svg" width="880">
+  <img alt="Combined speed of one to four chats writing code and seconds to answer a follow-up" src="docs/img/chats-light.svg" width="880">
 </picture>
 
-These were legal writing prompts at temperature zero. After reading together, the chats wrote at the same time. The combined figure is the mean of the sums of the individual writing rates in each run. It excludes prompt time. The six-chat trial continued six of the eight chats just measured. Each of those two sizes had only one run per opening length.
+Every chat got its own coding task at temperature zero: a Python class with unit tests, a SQL schema with queries, a Python script and a Rust function. After reading together, the chats wrote at the same time. The combined figure is the mean of the sums of the individual writing rates in each run. It excludes prompt time. Each chat writes all 768 tokens, also when its answer would have ended sooner.
+
+| Opening tokens each | Chats | Output each | Runs | Mean per chat | Combined |
+| --- | --- | --- | --- | --- | --- |
+| 1,024 | 1 | 768 | 2 | 508.2 | 508.2 |
+| 1,024 | 2 | 768 | 2 | 384.4 | 768.8 |
+| 1,024 | 3 | 768 | 2 | 291.5 | 874.4 |
+| 1,024 | 4 | 768 | 2 | 227.7 | 910.7 |
+| 127,642 | 1 | 768 | 2 | 410.2 | 410.2 |
+| 127,642 | 2 | 768 | 2 | 332.3 | 664.6 |
+| 127,642 | 3 | 768 | 2 | 261.8 | 785.4 |
+| 127,642 | 4 | 768 | 2 | 197.1 | 788.5 |
+
+#### On legal text
+
+We ran the same trial on December 26 with legal writing prompts. Four chats of 127,642 tokens, repeated once on December 29, wrote 572.9 together. The six-chat trial continued six of the eight chats just measured. Each of those two sizes had only one run per opening length.
 
 | Opening tokens each | Chats | Output each | Runs | Mean per chat | Combined |
 | --- | --- | --- | --- | --- | --- |
@@ -116,7 +131,7 @@ We checked 68,142 output positions from 93 benchmark texts against a separate ev
 
 ### Load test
 
-After we measured the speeds above, the server stopped 38 minutes into a planned hour of heavy use. A writer could overwrite data before a slower reader had finished with it. We gave each layer and each drafting step its own space. We then ran a 14-layer stress test for about 30 minutes on each of the three four-card boards at the same time. All three finished without a failure. We did not repeat the full hour or rerun the speed tables after the repairs.
+After we measured the speeds above, the server stopped 38 minutes into a planned hour of heavy use. A writer could overwrite data before a slower reader had finished with it. We gave each layer and each drafting step its own space. We then ran a 14-layer stress test for about 30 minutes on each of the three four-card boards at the same time. All three finished without a failure. We did not repeat the full hour. Of the speed tables, only the several chats on code were measured after the repairs, on December 29.
 
 ## Where the gains came from
 

@@ -1,5 +1,9 @@
 # Release history
 
+## December 29, 2026: several chats on code
+
+The [README](README.md#several-chats) now shows one to four chats writing code: four chats of 127,642 tokens write 788.5 tokens per second together. The legal figures follow it. The head picture and the chart show the code figures. The engine is the same.
+
 ## December 28, 2026: new name
 
 This build is now the **V100 Megaspeed Honeypot V-12**; the number is the number of cards. It was called Volta 12X AmPLIfy. GitHub and Hugging Face lead old links, clones and downloads to the new addresses. The code, the settings and the model files are the same.

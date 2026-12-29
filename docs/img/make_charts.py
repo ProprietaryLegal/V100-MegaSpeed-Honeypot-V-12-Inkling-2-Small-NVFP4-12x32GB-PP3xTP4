@@ -33,7 +33,7 @@ THEMES = {"light": MAIZE_AND_BLUE, "dark": MAIZE_AND_BLUE}
 
 
 class Chart:
-    def __init__(self, colors: Palette, mobile: bool, title: str, description: str):
+    def __init__(self, colors: Palette, mobile: bool, title: str, description: str, measured: str = "December 26, 2026"):
         self.c = colors
         self.mobile = mobile
         self.width, self.height = (440, 690) if mobile else (880, 400)
@@ -45,7 +45,7 @@ class Chart:
             '<g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">',
         ]
         self.label(24, 33, title, 20, bold=True)
-        self.label(24, 57, "Twelve 32 GB V100s  ·  December 26, 2026", 14, muted=True)
+        self.label(24, 57, f"Twelve 32 GB V100s  ·  {measured}", 14, muted=True)
         self.line(24, 75, self.width - 24, 75)
         if not mobile:
             self.line(440, 94, 440, 369)
@@ -218,8 +218,9 @@ def main() -> None:
                          cold, "Three runs at 128,000 tokens and two at each other length.")
             speed.save("speed", theme)
         more = Chart(colors, False, "Inkling 2 Small  /  Returning to a chat",
-                     "Combined writing speed on legal text and the wait for a follow-up answer.")
-        more.paired("Combined tokens per second", "Legal text  ·  Temperature 0  ·  Two runs per group",
+                     "Combined writing speed on code and the wait for a follow-up answer.",
+                     "Writing December 29, follow-ups December 26, 2026")
+        more.paired("Combined tokens per second", "Code  ·  Temperature 0  ·  Two runs per group",
                     "1,024 tokens each", "127,642 tokens each", chats)
         more.single("Time to the first token", "Follow-ups in a chat that opened at 128,000 tokens",
                     "Added tokens  /  Seconds",
