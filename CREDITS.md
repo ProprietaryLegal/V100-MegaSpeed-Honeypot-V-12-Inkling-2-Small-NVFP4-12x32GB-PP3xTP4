@@ -13,8 +13,8 @@ We built the text server, split the model across three boards, wrote the serving
 ## Kernel sources
 
 - The grouped Volta expert code and four-bit decoding in [vLLM](https://github.com/vllm-project/vllm) and [dnv2003/v100-skinny](https://github.com/dnv2003/v100-skinny) underlie our expert kernels. We changed the order of the bits and tiles, adapted the multiplies to this model and used a separate template to test the layout. See `decode/kernels/inkling2_experts`, `prefill/kernels/inkling2_read_experts`, `models/inkling2/pack/tiles.py` and `research/template-experts`. The Apache-2.0 headers and [MIT notice](LICENSES/MIT-v100-skinny.txt) are included.
-- We studied [1CatAI's Apache-2.0 v1.6.1 code](https://github.com/1CatAI/1Cat-vLLM/tree/2e4c060) for attention, warp shuffles and draft steps on Volta. The source comments identify the particular operations. This server runs independently of vLLM.
-- [NVIDIA CUDA](https://developer.nvidia.com/cuda-toolkit) and [PyTorch](https://pytorch.org/) provide the toolkit and tensor runtime. See [requirements.txt](requirements.txt) for the Python dependencies.
+- We studied [1CatAI's Apache-2.0 v1.6.1 code](https://github.com/1CatAI/1CatRT/tree/2e4c060) for attention, warp shuffles and draft steps on Volta. The source comments identify the particular operations. This server runs independently of vLLM.
+- [NVIDIA CUDA](https://developer.nvidia.com/cuda/toolkit) and [PyTorch](https://pytorch.org/) provide the toolkit and tensor runtime. See [requirements.txt](requirements.txt) for the Python dependencies.
 
 ## Benchmark text
 
