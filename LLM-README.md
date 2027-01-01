@@ -314,7 +314,7 @@ Check FP64 error, history and identical outputs across ranks.
 Reject `BREAK=1` making the rank order depend on the receiver.
 
 **Credit** PLI Labs, Apache-2.0.
-Warp operations follow 1CatAI, 1Cat-vLLM v1.6.1, Apache-2.0.
+Warp operations follow the Apache-2.0 server of our [credits](CREDITS.md#kernel-sources) at `2e4c060`.
 
 ### inkling2_dense
 
@@ -379,7 +379,7 @@ Check each live row and cache write.
 Reject `KV8=1 BREAK=11` using the adjacent scale group and `BREAK=1` extending a local window.
 
 **Credit** PLI Labs, Apache-2.0.
-Attention split and shuffles follow 1CatAI, 1Cat-vLLM v1.6.1, Apache-2.0.
+Attention split and shuffles follow the Apache-2.0 server of our [credits](CREDITS.md#kernel-sources) at `2e4c060`.
 
 ### inkling2_experts
 
@@ -452,7 +452,7 @@ Also run `drafting/tests/test_inkling2_layers.py` against the public text.
 Reject `BREAK=1` reversing tie order in verdict and check every accepted length.
 
 **Credit** PLI Labs, Apache-2.0.
-Warp operations follow 1CatAI, 1Cat-vLLM v1.6.1, Apache-2.0.
+Warp operations follow the Apache-2.0 server of our [credits](CREDITS.md#kernel-sources) at `2e4c060`.
 
 ### inkling2_stage
 
@@ -694,7 +694,7 @@ Verify the FP64 transition on real histories.
 Reject `FEW BREAK=1` changing rank order and `FEW BREAK=3` swapping taps.
 
 **Credit** PLI Labs, Apache-2.0.
-Warp operations follow 1CatAI, 1Cat-vLLM v1.6.1, Apache-2.0.
+Warp operations follow the Apache-2.0 server of our [credits](CREDITS.md#kernel-sources) at `2e4c060`.
 
 ### inkling2_read_hop
 

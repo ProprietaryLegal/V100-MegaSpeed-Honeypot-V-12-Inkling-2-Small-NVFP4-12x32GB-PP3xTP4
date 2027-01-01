@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Single instructions of sm_70 that this kernel uses. The tensor-core step and its order of rows and columns are those of
 // decode/kernels/v41slim/mma.cuh (tested there against FP64 products); `down` is slim_settle.cu's. The shuffles are written as one instruction
-// because nvcc makes a call of __shfl_*_sync on sm_70 (READ: 1Cat v1.6.1 decode_attention2.py).
+// because nvcc makes a call of __shfl_*_sync on sm_70 (READ: decode_attention2.py at 2e4c060, see CREDITS.md).
 #pragma once
 #include <cuda_fp16.h>
 

@@ -11,7 +11,7 @@
 // that puts out keys the row must not see. All eight rows of such a product must have the same distance to a key, so they are the six heads of one position and
 // two idle rows. Clip, tau, 1 / sqrt(128) and log2(e) are folded into q and r before, so a sum is the exponent of two.
 //
-// After 1Cat v1.6.1 `decode_attention2.py` (2e4c060, Apache-2.0): keys split over blocks, one owner of the new keys, short loops.
+// After `decode_attention2.py` of the Apache-2.0 server that CREDITS.md names, at 2e4c060: keys split over blocks, one owner of the new keys, short loops.
 #include "keys.cuh"
 #if KV8
 #include "far.cuh"

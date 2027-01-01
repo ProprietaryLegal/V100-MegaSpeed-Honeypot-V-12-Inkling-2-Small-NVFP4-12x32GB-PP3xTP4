@@ -6,7 +6,7 @@
 // Twelve warps and not nine: a compute unit's four register banks hold 16,384 registers each, so with nine warps one bank carries three, no thread may have more than
 // 168 registers, and a quarter of the unit's registers lies idle.
 //
-// The shuffle is written as one instruction because nvcc makes a call of __shfl_xor_sync on sm_70 (READ: 1Cat v1.6.1 `2e4c060`, sm70/ops/fused_ar_mix.py). The others
+// The shuffle is written as one instruction because nvcc makes a call of __shfl_xor_sync on sm_70 (READ: sm70/ops/fused_ar_mix.py at 2e4c060, see CREDITS.md). The others
 // flush numbers below 2^-126, which spares the compiler its long way around them.
 #pragma once
 #include <cuda_fp16.h>

@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """The drafter in plain torch and FP32: what the kernels beside this file are compared with, and the source of the acceptance figures.
 
-READ from 1Cat v1.6.1 (2e4c060, Apache-2.0): vllm/models/inkling2/sm70/dspark.py, sm70/ops/dspark.py, v1/worker/gpu/spec_decode/dspark/
+READ from the Apache-2.0 server that CREDITS.md names, at 2e4c060: vllm/models/inkling2/sm70/dspark.py, sm70/ops/dspark.py, v1/worker/gpu/spec_decode/dspark/
 prepare.py. No line of it is used here; its layout is:
 
 - A block is the anchor (the newest token of the text, at place P, not yet run by the target) and seven mask rows at P + 1 .. P + 7. A mask row

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Run python3 docs/img/make_charts.py to plot the public measurements in README.md."""
+"""Run python3 docs/img/make_charts.py to plot the public measurements in docs/details.md."""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 
 HERE = Path(__file__).resolve().parent
-TEXT = (HERE.parents[1] / "README.md").read_text()
+TEXT = (HERE.parent / "details.md").read_text()
 
 
 def rows(header: str) -> list[list[str]]:
@@ -191,7 +191,7 @@ def main() -> None:
              for name, column in (("Code", 4), ("Law", 3), ("Reasoning", 5), ("Prose", 2))}
     fresh = [(int(number(n)), number(rate)) for n, repeats, _, rate in rows("Reading a new prompt") if repeats == "2"]
     if len(greedy) != 4 or len(fresh) != 7:
-        raise ValueError("Missing measurements by context in README.md")
+        raise ValueError("Missing measurements by context in docs/details.md")
     for theme in THEMES:
         for mobile in (False, True):
             context = Context(theme, mobile)
@@ -207,7 +207,7 @@ def main() -> None:
     follow = TEXT.split("### Continuing a chat\n")[1].split("\n##")[0]
     a, b, c, d = re.findall(r"\b(\d+\.\d+) seconds", follow)
     if len(write) != 4 or len(cold) != 5:
-        raise ValueError("Missing measurements in README.md")
+        raise ValueError("Missing measurements in docs/details.md")
     for theme, colors in THEMES.items():
         for mobile in (False, True):
             speed = Chart(colors, mobile, "Inkling 2 Small  /  One chat",

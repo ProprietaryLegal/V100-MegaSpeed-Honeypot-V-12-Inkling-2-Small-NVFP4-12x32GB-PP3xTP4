@@ -3,7 +3,7 @@
 
     $PY -m models.inkling2.reference.drafter chat code opinion
 
-READ in vLLM main, vllm/models/inkling2/nvidia/dspark.py, and in 1Cat v1.6.1 (2e4c060) vllm/models/inkling2/sm70/dspark.py, sm70/ops/dspark.py and
+READ in vLLM main, vllm/models/inkling2/nvidia/dspark.py, and in the server that CREDITS.md names, at 2e4c060, vllm/models/inkling2/sm70/dspark.py, sm70/ops/dspark.py and
 v1/worker/gpu/spec_decode/dspark/{speculator,prepare}.py, all Apache-2.0. Their modules need their engine and its compiled kernels, so what they do is
 written here again in plain torch, in their order:
 

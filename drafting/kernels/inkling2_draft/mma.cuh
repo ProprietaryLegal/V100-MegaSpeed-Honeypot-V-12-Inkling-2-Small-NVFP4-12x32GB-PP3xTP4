@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Tensor-core steps and single instructions of sm_70 for attend.cu: decode/kernels/inkling2_attend/volta.cuh as of b8c5a66 (Apache-2.0); below this line only `down` has changed.
 // decode/kernels/v41slim/mma.cuh (tested there against FP64 products); `down` is slim_settle.cu's. The shuffles are written as one instruction
-// because nvcc makes a call of __shfl_*_sync on sm_70 (READ: 1Cat v1.6.1 decode_attention2.py).
+// because nvcc makes a call of __shfl_*_sync on sm_70 (READ: decode_attention2.py at 2e4c060, see CREDITS.md).
 #pragma once
 #include <cuda_fp16.h>
 
